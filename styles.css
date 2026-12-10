@@ -302,6 +302,8 @@ h1 {
 .site-footer p, .footer-formats { margin: 0; color: var(--muted); font-size: 12px; }
 .site-footer > a:not(.brand) { color: var(--accent); font-size: 12px; text-decoration: none; }
 .site-footer > a:not(.brand):hover { text-decoration: underline; }
+.footer-formats a { color: var(--accent); text-decoration: none; }
+.footer-formats a:hover { text-decoration: underline; }
 
 .subpage-main { width: min(1120px, calc(100% - 48px)); min-height: calc(100vh - 170px); margin: 0 auto; }
 .breadcrumb { width: 100%; margin: 20px auto 0; color: var(--muted); font-size: 13px; }
@@ -431,5 +433,4 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   .format-grid { grid-template-columns: 1fr; }
   .social-note { padding: 23px 19px; }
   .social-note h2 { font-size: 22px; }
-  .footer-formats { display: none; }
 }
