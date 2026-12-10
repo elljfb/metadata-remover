@@ -16,7 +16,8 @@ Phones and cameras save hidden details inside photos: the exact GPS coordinates 
 - **Verified output:** re-checks every clean copy to confirm no EXIF or GPS data remains
 - **No upload:** all processing happens locally in the browser, with no server, account or sign-up
 - **Batch processing:** clean up to 50 photos at once
-- **Formats:** JPEG, PNG and WebP, plus iPhone HEIC in browsers that can open it (e.g. Safari); HEIC is saved as JPEG
+- **Formats:** JPEG, PNG, WebP and iPhone HEIC in any modern browser; HEIC is saved as JPEG
+- **[HEIC to JPG converter](https://imagemetadataremover.tools/heic-to-jpg/):** convert iPhone photos to JPG or PNG without uploading them
 - **Lossless PNG output**, plus adjustable quality for JPEG and WebP
 - **Correct orientation:** rotation is applied to the pixels, so photos don't end up sideways
 - **AI image privacy:** removes prompts and workflow data that AI generators store in PNG files
@@ -41,7 +42,7 @@ The tool decodes each image in the browser, draws it onto a canvas and exports a
 | JPEG | Re-encoded JPEG; quality adjustable (default 92%) |
 | PNG | Lossless PNG; pixels and transparency preserved |
 | WebP | Re-encoded WebP, where the browser can save WebP |
-| HEIC / HEIF | JPEG, only where the browser can decode HEIC (e.g. Safari); never uploaded or converted elsewhere |
+| HEIC / HEIF | JPEG; decoded natively where supported (Safari), otherwise by libheif (WebAssembly) on-device |
 
 See the [privacy page](https://imagemetadataremover.tools/privacy/) for full details and limitations, including the analytics the site uses.
 
@@ -51,6 +52,8 @@ A dependency-free static site with no build step, backend or upload endpoint. Ho
 
 - `app.js`: the remover. It accepts multiple files, lists the metadata found in each using the parser in `metadata-viewer.js` (exposed as `window.ImageMetadataViewerParser`), and re-parses each output to confirm no EXIF/GPS remains.
 - `metadata-viewer.js`: the JPEG / PNG / WebP metadata parser and the `/metadata-viewer/` page logic. It shows common fields and detects selected metadata blocks; it is not a complete forensic inventory.
+- `heic.js` + `heic-worker.js`: lazy-loaded HEIC decoding with [libheif](https://github.com/strukturag/libheif) compiled to WebAssembly (`vendor/libheif/`, from the [libheif-js](https://github.com/catdad-experiments/libheif-js) npm package v1.23.7, LGPL-3.0; see `vendor/libheif/LICENSE`). Used when the browser can't decode HEIC natively.
+- `heic-to-jpg/`: the HEIC to JPG converter, which is the same tool in convert mode (`data-mode="convert"` on `#tool`).
 - `pages/`: format-specific landing pages (JPEG, PNG, WebP, HEIC), each with the working tool embedded.
 - `guides/`: privacy guides. Their images are in `images/guides/`.
 - `privacy/`: privacy and limitations disclosure.

@@ -314,6 +314,128 @@
     }
   };
 
+  // HEIC / HEIF (ISO base media file format): find Exif and XMP items via meta → iinf / iloc.
+  const parseHeic = (bytes, rows, blocks) => {
+    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    const readUint = (position, size) => {
+      if (size === 0) return 0;
+      if (size === 2) return view.getUint16(position, false);
+      if (size === 4) return view.getUint32(position, false);
+      if (size === 8) return Number(view.getBigUint64(position, false));
+      throw new Error("The HEIC file uses an unsupported field size.");
+    };
+    const boxes = (start, end) => {
+      const list = [];
+      let offset = start;
+      while (offset + 8 <= end) {
+        let size = view.getUint32(offset, false);
+        const type = decodeAscii(bytes, offset + 4, 4);
+        let header = 8;
+        if (size === 1) { size = Number(view.getBigUint64(offset + 8, false)); header = 16; }
+        if (size === 0) size = end - offset;
+        if (size < header || offset + size > end) break;
+        list.push({ type, start: offset + header, end: offset + size });
+        offset += size;
+      }
+      return list;
+    };
+
+    const meta = boxes(0, bytes.length).find((box) => box.type === "meta");
+    if (!meta) return;
+    const children = boxes(meta.start + 4, meta.end);
+    const iinf = children.find((box) => box.type === "iinf");
+    const iloc = children.find((box) => box.type === "iloc");
+    const idat = children.find((box) => box.type === "idat");
+    if (!iinf || !iloc) return;
+
+    const items = new Map();
+    const iinfVersion = bytes[iinf.start];
+    const entriesStart = iinf.start + 4 + (iinfVersion === 0 ? 2 : 4);
+    for (const infe of boxes(entriesStart, iinf.end)) {
+      if (infe.type !== "infe") continue;
+      const version = bytes[infe.start];
+      if (version < 2) continue;
+      let position = infe.start + 4;
+      const id = version === 2 ? view.getUint16(position, false) : view.getUint32(position, false);
+      position += (version === 2 ? 2 : 4) + 2;
+      const itemType = decodeAscii(bytes, position, 4);
+      position += 4;
+      let contentType = "";
+      if (itemType === "mime") {
+        const nameEnd = bytes.indexOf(0, position);
+        if (nameEnd >= 0 && nameEnd < infe.end) {
+          const typeEnd = bytes.indexOf(0, nameEnd + 1);
+          contentType = decodeAscii(bytes, nameEnd + 1, (typeEnd >= 0 && typeEnd < infe.end ? typeEnd : infe.end) - nameEnd - 1);
+        }
+      }
+      items.set(id, { itemType, contentType });
+    }
+
+    const locations = new Map();
+    const ilocVersion = bytes[iloc.start];
+    let position = iloc.start + 4;
+    const offsetSize = bytes[position] >> 4;
+    const lengthSize = bytes[position] & 15;
+    const baseOffsetSize = bytes[position + 1] >> 4;
+    const indexSize = ilocVersion === 1 || ilocVersion === 2 ? bytes[position + 1] & 15 : 0;
+    position += 2;
+    const itemCount = ilocVersion < 2 ? view.getUint16(position, false) : view.getUint32(position, false);
+    position += ilocVersion < 2 ? 2 : 4;
+    for (let index = 0; index < itemCount && position < iloc.end; index += 1) {
+      const id = ilocVersion < 2 ? view.getUint16(position, false) : view.getUint32(position, false);
+      position += ilocVersion < 2 ? 2 : 4;
+      let method = 0;
+      if (ilocVersion === 1 || ilocVersion === 2) { method = view.getUint16(position, false) & 15; position += 2; }
+      position += 2; // data_reference_index
+      const baseOffset = readUint(position, baseOffsetSize);
+      position += baseOffsetSize;
+      const extentCount = view.getUint16(position, false);
+      position += 2;
+      const extents = [];
+      for (let extent = 0; extent < extentCount; extent += 1) {
+        position += indexSize;
+        const extentOffset = readUint(position, offsetSize);
+        position += offsetSize;
+        const extentLength = readUint(position, lengthSize);
+        position += lengthSize;
+        extents.push([baseOffset + extentOffset, extentLength]);
+      }
+      locations.set(id, { method, extents });
+    }
+
+    const itemBytes = (id) => {
+      const location = locations.get(id);
+      if (!location || !location.extents.length) return null;
+      const origin = location.method === 1 && idat ? idat.start : 0;
+      if (location.method > 1) return null;
+      const parts = location.extents.map(([offset, length]) => {
+        const start = origin + offset;
+        const end = length ? start + length : (location.method === 1 && idat ? idat.end : bytes.length);
+        if (start < 0 || end > bytes.length || start >= end) throw new Error("The HEIC metadata item is outside the file.");
+        return bytes.subarray(start, end);
+      });
+      if (parts.length === 1) return parts[0];
+      const joined = new Uint8Array(parts.reduce((total, part) => total + part.length, 0));
+      let cursor = 0;
+      for (const part of parts) { joined.set(part, cursor); cursor += part.length; }
+      return joined;
+    };
+
+    for (const [id, item] of items) {
+      if (item.itemType === "Exif") {
+        const data = itemBytes(id);
+        if (!data || data.length < 12) continue;
+        const tiffOffset = new DataView(data.buffer, data.byteOffset, data.byteLength).getUint32(0, false);
+        if (4 + tiffOffset + 8 > data.length) continue;
+        readTiff(data, 4 + tiffOffset, rows, blocks);
+      } else if (item.itemType === "mime" && /rdf\+xml/i.test(item.contentType)) {
+        blocks.add("XMP");
+      }
+    }
+  };
+
+  const heifBrands = new Set(["heic", "heix", "hevc", "hevx", "heim", "heis", "mif1", "msf1", "heif"]);
+
   const inspect = (buffer) => {
     const bytes = new Uint8Array(buffer);
     const rows = new Map();
@@ -330,7 +452,11 @@
       parseWebp(bytes, rows, blocks);
       return { format: "WebP", rows, blocks };
     }
-    throw new Error("This file is not a supported JPEG, PNG, or WebP image.");
+    if (hasAscii(bytes, 4, "ftyp") && heifBrands.has(decodeAscii(bytes, 8, 4))) {
+      parseHeic(bytes, rows, blocks);
+      return { format: "HEIC", rows, blocks };
+    }
+    throw new Error("This file is not a supported JPEG, PNG, WebP, or HEIC image.");
   };
 
   window.ImageMetadataViewerParser = Object.freeze({ inspect });

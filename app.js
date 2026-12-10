@@ -12,10 +12,13 @@
   const qualityControl = document.getElementById("quality-control");
   const qualityInput = document.getElementById("quality");
   const qualityValue = document.getElementById("quality-value");
+  const outputFormat = document.getElementById("output-format");
   const parser = window.ImageMetadataViewerParser;
+  const heic = window.HeicSupport;
+  const convertMode = document.getElementById("tool")?.dataset.mode === "convert";
 
   const maxBytes = 20 * 1024 * 1024;
-  const maxPixels = 40_000_000;
+  const maxPixels = 50_000_000;
   const maxFiles = 50;
   const nativeTypes = new Set(["image/jpeg", "image/png", "image/webp"]);
   const heicTypes = new Set(["image/heic", "image/heif", "image/heic-sequence", "image/heif-sequence"]);
@@ -42,7 +45,11 @@
     return extensionTypes[extension] || "";
   };
 
-  const outputTypeFor = (type) => (type === "image/heic" || type === "image/heif" ? "image/jpeg" : type);
+  const outputTypeFor = (type) => {
+    if (convertMode) return outputFormat ? outputFormat.value : "image/jpeg";
+    return type === "image/heic" || type === "image/heif" ? "image/jpeg" : type;
+  };
+  const shortLabel = (type) => (type === "image/jpeg" ? "JPG" : labelFor(type));
   const labelFor = (type) => ({ "image/jpeg": "JPEG", "image/png": "PNG", "image/webp": "WebP", "image/heic": "HEIC" }[type] || "Image");
 
   const element = (tag, className, text) => {
@@ -90,16 +97,14 @@
 
   const inspectItem = async (item) => {
     const findings = item.row.querySelector(".file-findings");
-    if (item.type === "image/heic") {
-      renderFindings(findings, [], "HEIC metadata preview not available. It will still be removed.");
-      return;
-    }
     if (!parser) return;
     try {
       const metadata = parser.inspect(await item.file.arrayBuffer());
       renderFindings(findings, summarise(metadata), "No common metadata found");
     } catch {
-      renderFindings(findings, [], "Metadata could not be previewed");
+      renderFindings(findings, [], item.type === "image/heic"
+        ? "Metadata preview not available. It will still be removed."
+        : "Metadata could not be previewed");
     }
   };
 
@@ -112,7 +117,12 @@
     const pending = items.filter((item) => !item.done).length;
     const finished = items.filter((item) => item.done).length;
     cleanButton.disabled = busy || pending === 0;
-    cleanButton.textContent = pending > 1 ? `Remove metadata from ${pending} photos` : "Remove metadata";
+    if (convertMode) {
+      const target = shortLabel(outputTypeFor("image/heic"));
+      cleanButton.textContent = pending > 1 ? `Convert ${pending} photos to ${target}` : `Convert to ${target}`;
+    } else {
+      cleanButton.textContent = pending > 1 ? `Remove metadata from ${pending} photos` : "Remove metadata";
+    }
     downloadAllButton.hidden = finished < 2;
   };
 
@@ -140,7 +150,8 @@
     for (const file of files) {
       const type = detectType(file);
       if (items.length >= maxFiles) { problems.push(`Only ${maxFiles} photos can be cleaned at once.`); break; }
-      if (!type) { problems.push(`${file.name}: not a JPEG, PNG, WebP or HEIC image.`); continue; }
+      if (!type) { problems.push(`${file.name}: not a ${convertMode ? "HEIC" : "JPEG, PNG, WebP or HEIC"} image.`); continue; }
+      if (convertMode && type !== "image/heic") { problems.push(`${file.name} is already a ${labelFor(type)}, so it doesn’t need converting. To remove its metadata, use the metadata remover.`); continue; }
       if (file.size === 0) { problems.push(`${file.name}: the file is empty.`); continue; }
       if (file.size > maxBytes) { problems.push(`${file.name}: larger than 20 MB.`); continue; }
 
@@ -150,7 +161,7 @@
       const details = element("div", "file-details");
       details.append(
         element("strong", "", file.name),
-        element("span", "", `${formatBytes(file.size)} · ${labelFor(type)}${outputTypeFor(type) !== type ? " → saved as JPEG" : ""}`),
+        element("span", "", `${formatBytes(file.size)} · ${labelFor(type)}${!convertMode && outputTypeFor(type) !== type ? " → saved as JPEG" : ""}`),
         element("div", "file-findings")
       );
       const actions = element("div", "file-row-actions");
@@ -171,15 +182,22 @@
     setStatus(problems.join(" "), problems.length > 0);
   };
 
+  // Returns something drawable: a native ImageBitmap, or for HEIC in browsers without
+  // native support, a canvas decoded by libheif (WebAssembly) in a worker.
+  const openImage = async (item) => {
+    try {
+      return await createImageBitmap(item.file, { imageOrientation: "from-image" });
+    } catch {
+      if (item.type !== "image/heic") throw new Error("This image could not be opened.");
+      if (!heic) throw new Error("This browser can’t open HEIC files. Export the photo as JPEG first.");
+      return heic.toCanvas(item.file, maxPixels);
+    }
+  };
+
   const encode = async (item, quality) => {
     let bitmap;
     try {
-      try {
-        bitmap = await createImageBitmap(item.file, { imageOrientation: "from-image" });
-      } catch {
-        if (item.type === "image/heic") throw new Error("This browser can’t open HEIC files. Try Safari, or export the photo as JPEG first.");
-        throw new Error("This image could not be opened.");
-      }
+      bitmap = await openImage(item);
       if (bitmap.width * bitmap.height > maxPixels) throw new Error("Too many pixels to process safely in the browser.");
       const canvas = document.createElement("canvas");
       canvas.width = bitmap.width;
@@ -197,7 +215,7 @@
       if (blob.type !== outputType) throw new Error(`Your browser cannot save ${labelFor(outputType)} images. Try another browser.`);
       return blob;
     } finally {
-      if (bitmap) bitmap.close();
+      if (bitmap && typeof bitmap.close === "function") bitmap.close();
     }
   };
 
@@ -234,19 +252,21 @@
     const cleaned = [];
 
     for (const [index, item] of queue.entries()) {
-      cleanButton.textContent = queue.length > 1 ? `Cleaning ${index + 1} of ${queue.length}…` : "Cleaning photo…";
+      const verb = convertMode ? "Converting" : "Cleaning";
+      cleanButton.textContent = queue.length > 1 ? `${verb} ${index + 1} of ${queue.length}…` : `${verb} photo…`;
       const actions = item.row.querySelector(".file-row-actions");
       const findings = item.row.querySelector(".file-findings");
       try {
         const blob = await encode(item, quality);
         const outputType = outputTypeFor(item.type);
         item.url = URL.createObjectURL(blob);
-        item.outName = `${item.file.name.replace(/\.[^.]+$/, "")}-metadata-removed.${extensionFor(outputType)}`;
+        const baseName = item.file.name.replace(/\.[^.]+$/, "");
+        item.outName = convertMode ? `${baseName}.${extensionFor(outputType)}` : `${baseName}-metadata-removed.${extensionFor(outputType)}`;
         item.done = true;
         const leftover = await verify(blob);
         const result = element("span", leftover ? "chip chip-risk" : "chip chip-ok",
-          leftover === "" ? `✓ Clean copy checked: no EXIF or GPS · ${formatBytes(blob.size)}`
-            : leftover === null ? `✓ Clean copy ready · ${formatBytes(blob.size)}`
+          leftover === "" ? `✓ ${convertMode ? `Converted to ${shortLabel(outputType)}` : "Clean copy checked"}: no EXIF or GPS · ${formatBytes(blob.size)}`
+            : leftover === null ? `✓ ${convertMode ? "Converted" : "Clean copy ready"} · ${formatBytes(blob.size)}`
               : `Check output: ${leftover} found`);
         findings.replaceChildren(result);
         const download = element("a", "download-link", "Download");
@@ -266,9 +286,10 @@
     updateControls();
 
     if (cleaned.length === 1) triggerDownload(cleaned[0]);
-    const failText = failures ? ` ${failures} photo${failures > 1 ? "s" : ""} could not be cleaned.` : "";
-    if (cleaned.length === 1) setStatus(`Done. Your clean copy has downloaded and the original is unchanged.${failText}`, failures > 0);
-    else if (cleaned.length > 1) setStatus(`Done. ${cleaned.length} clean copies are ready. Download them individually or all at once.${failText}`, failures > 0);
+    const failText = failures ? ` ${failures} photo${failures > 1 ? "s" : ""} could not be ${convertMode ? "converted" : "cleaned"}.` : "";
+    const copies = convertMode ? "converted photos" : "clean copies";
+    if (cleaned.length === 1) setStatus(`Done. Your ${convertMode ? "converted photo" : "clean copy"} has downloaded and the original is unchanged.${failText}`, failures > 0);
+    else if (cleaned.length > 1) setStatus(`Done. ${cleaned.length} ${copies} are ready. Download them individually or all at once.${failText}`, failures > 0);
     else setStatus(failText.trim(), true);
   });
 
@@ -282,6 +303,7 @@
   });
 
   fileInput.addEventListener("change", () => addFiles(fileInput.files));
+  if (outputFormat) outputFormat.addEventListener("change", updateControls);
   clearButton.addEventListener("click", () => { if (!busy) clearAll(); });
   qualityInput.addEventListener("input", () => {
     qualityValue.value = `${qualityInput.value}%`;

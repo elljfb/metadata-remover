@@ -375,6 +375,10 @@ h1 {
 .file-actions .text-button { font-size: 13px; }
 #download-all { color: var(--accent); font-weight: 600; }
 .format-tool-page .tool-card { margin: 28px 0 8px; }
+.output-format { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 17px 0 0; }
+.output-format label { font-size: 13px; font-weight: 600; }
+.output-format select { min-width: 0; max-width: 100%; padding: 7px 10px; border: 1px solid var(--line); color: var(--ink); background: var(--white); font: inherit; font-size: 13px; }
+.site-header nav a[aria-current="page"] { color: var(--accent); }
 
 a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible {
   outline: 2px solid #3977bd;

@@ -30,7 +30,8 @@
       "Remove EXIF and GPS location data",
       "Preview the metadata in each photo before removing it",
       "Clean multiple photos at once",
-      "JPEG, PNG, WebP and HEIC (where the browser supports it)",
+      "JPEG, PNG, WebP and HEIC in any modern browser",
+      "HEIC to JPG conversion",
       "Runs locally in the browser"
     ],
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
@@ -86,7 +87,7 @@
         "name": "Can I remove metadata from iPhone (HEIC) photos?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes, if your browser can open HEIC files. Recent versions of Safari on iPhone, iPad and Mac can. The clean copy is saved as JPEG. JPEG and PNG iPhone photos work in any modern browser."
+          "text": "Yes, in any modern browser, including Chrome and Edge on Windows. The tool shows the location and other metadata in each HEIC photo, then saves a clean copy as JPEG. To simply change the format, use the HEIC to JPG converter."
         }
       },
       {
@@ -101,6 +102,7 @@
   }
   </script>
   <script src="metadata-viewer.js" defer></script>
+  <script src="heic.js" defer></script>
   <script src="app.js" defer></script>
   <script src="https://analytics.ahrefs.com/analytics.js" data-key="3HFCD3iN6Rl4ziVeqMb22g" async></script>
 </head>
@@ -112,6 +114,7 @@
     </a>
     <nav aria-label="Main navigation">
       <a href="#how-it-works">How it works</a>
+      <a href="/heic-to-jpg/">HEIC to JPG</a>
       <a href="/metadata-viewer/">View metadata</a>
       <a href="#formats">Formats</a>
       <a href="#faqs">FAQs</a>
@@ -214,13 +217,13 @@
       <div class="section-intro">
         <p class="eyebrow">Supported formats</p>
         <h2>Choose your image format</h2>
-        <p>JPEG, PNG and WebP work in every modern browser. HEIC works where your browser can open it, which includes recent Safari, and is saved as JPEG.</p>
+        <p>JPEG, PNG, WebP and iPhone HEIC photos all work in any modern browser. HEIC is saved as JPEG. Need to change the format? Try the <a href="/heic-to-jpg/">HEIC to JPG converter</a>.</p>
       </div>
       <div class="format-grid">
         <a class="format-card" href="/pages/jpeg-exif-remover/"><span class="format-label">.JPG · .JPEG</span><strong>JPEG EXIF remover</strong><span>Remove EXIF and GPS data from JPG photos.</span><span class="card-link">JPEG EXIF remover →</span></a>
         <a class="format-card" href="/pages/png-metadata-remover/"><span class="format-label">.PNG</span><strong>PNG metadata remover</strong><span>Strip text chunks, EXIF and XMP with lossless output.</span><span class="card-link">PNG metadata remover →</span></a>
         <a class="format-card" href="/pages/webp-metadata-remover/"><span class="format-label">.WEBP</span><strong>WebP metadata remover</strong><span>Remove EXIF and XMP chunks from WebP images.</span><span class="card-link">WebP metadata remover →</span></a>
-        <a class="format-card" href="/pages/heic-metadata-remover/"><span class="format-label">.HEIC · .HEIF</span><strong>HEIC metadata remover</strong><span>Clean iPhone HEIC photos in browsers that support them.</span><span class="card-link">HEIC metadata remover →</span></a>
+        <a class="format-card" href="/pages/heic-metadata-remover/"><span class="format-label">.HEIC · .HEIF</span><strong>HEIC metadata remover</strong><span>Remove location from iPhone HEIC photos, saved as JPEG.</span><span class="card-link">HEIC metadata remover →</span></a>
       </div>
     </section>
 
@@ -230,6 +233,7 @@
         <h2>Know what you’re sharing</h2>
       </div>
       <div class="guide-links">
+        <a href="/heic-to-jpg/">Convert HEIC to JPG without uploading <span>→</span></a>
         <a href="/metadata-viewer/">View photo metadata in your browser <span>→</span></a>
         <a href="/guides/check-photo-metadata/">How to check what metadata is in a photo <span>→</span></a>
         <a href="/guides/remove-location-from-photos/">How to remove location data from photos before sharing <span>→</span></a>
@@ -251,7 +255,7 @@
         <details><summary>Are my photos uploaded?</summary><p>No. The photo is decoded and re-saved by your own browser. The tool has no upload step and no image server. See <a href="/privacy/">privacy &amp; limitations</a> for details, including the analytics this site uses.</p></details>
         <details><summary>Does removing metadata reduce image quality?</summary><p>PNG output is lossless. JPEG and WebP are re-encoded by your browser, which can change quality slightly; the quality slider lets you keep it high. Your original file is not altered.</p></details>
         <details><summary>Will this remove location and GPS data?</summary><p>Yes. The clean copy is created from the image pixels only, so embedded EXIF and GPS fields are not carried over. After cleaning, the tool checks the new file and confirms no EXIF or GPS data is present. It can’t hide locations visible in the picture itself, like street signs.</p></details>
-        <details><summary>Can I remove metadata from iPhone (HEIC) photos?</summary><p>Yes, if your browser can open HEIC files. Recent versions of Safari on iPhone, iPad and Mac can. The clean copy is saved as JPEG. JPEG and PNG iPhone photos work in any modern browser.</p></details>
+        <details><summary>Can I remove metadata from iPhone (HEIC) photos?</summary><p>Yes, in any modern browser, including Chrome and Edge on Windows. The tool shows the location and other metadata in each HEIC photo, then saves a clean copy as JPEG. To simply change the format, use the HEIC to JPG converter.</p></details>
         <details><summary>Can I clean several photos at once?</summary><p>Yes. Select or drop up to 50 photos, then remove metadata from all of them and download each clean copy, or download them all at once.</p></details>
       </div>
     </section>
