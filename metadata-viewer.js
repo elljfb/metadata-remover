@@ -1,6 +1,5 @@
 (() => {
   const fileInput = document.getElementById("metadata-file");
-  if (!fileInput) return;
 
   const inspectButton = document.getElementById("inspect-button");
   const fileSummary = document.getElementById("metadata-file-summary");
@@ -335,6 +334,7 @@
   };
 
   window.ImageMetadataViewerParser = Object.freeze({ inspect });
+  if (!fileInput) return;
 
   const renderResults = (file, metadata) => {
     resultRows.replaceChildren();

@@ -3,38 +3,94 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Remove metadata from JPG and JPEG photos in your browser. Strip EXIF and GPS details on your device with no image upload.">
-  <title>JPEG EXIF Remover — Remove Metadata from JPG Photos</title>
+  <meta name="description" content="Free JPEG EXIF remover. See and remove EXIF, GPS location and camera data from JPG photos in your browser. Batch support, no upload.">
+  <meta name="theme-color" content="#f4f6f8">
+  <title>JPEG EXIF Remover — Remove Metadata from JPG Photos Online</title>
   <link rel="canonical" href="https://imagemetadataremover.tools/pages/jpeg-exif-remover/">
   <link rel="icon" href="../../favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="../../styles.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Image Metadata Remover">
+  <meta property="og:title" content="JPEG EXIF Remover — Remove Metadata from JPG Photos Online">
+  <meta property="og:description" content="Free JPEG EXIF remover. See and remove EXIF, GPS location and camera data from JPG photos in your browser. Batch support, no upload.">
+  <meta property="og:url" content="https://imagemetadataremover.tools/pages/jpeg-exif-remover/">
+  <meta property="og:image" content="https://imagemetadataremover.tools/images/og-image.jpg">
+  <script src="../../metadata-viewer.js" defer></script>
+  <script src="../../app.js" defer></script>
   <script src="https://analytics.ahrefs.com/analytics.js" data-key="3HFCD3iN6Rl4ziVeqMb22g" async></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <a class="brand" href="/">Image Metadata Remover</a>
-    <nav aria-label="Main navigation"><a href="/#tool">Remove metadata</a><a href="/#formats">Formats</a><a href="/#faqs">FAQs</a><a href="/privacy/">Privacy</a></nav>
+    <nav aria-label="Main navigation"><a href="/">Remove metadata</a><a href="/metadata-viewer/">View metadata</a><a href="/#formats">Formats</a><a href="/#faqs">FAQs</a><a href="/privacy/">Privacy</a></nav>
   </header>
   <main class="subpage-main" id="main">
     <p class="breadcrumb"><a href="/">Home</a> / JPEG EXIF remover</p>
-    <article class="format-detail">
-      <p class="eyebrow">JPG · JPEG · Processed on your device</p>
-      <h1>Remove metadata from JPG and JPEG photos</h1>
-      <p>Use this free JPEG EXIF remover to create a clean copy in your browser. The original EXIF, GPS, XMP, and embedded thumbnail metadata is not carried over.</p>
-      <p>JPEG photos can contain when and where a picture was taken, camera make and model, lens and exposure settings, software details, and location coordinates. Remove or delete EXIF data before sharing a photo when you don’t want to include those details.</p>
-      <div class="callout"><strong>Quality note:</strong> JPEG images must be re-encoded to remove metadata this way. That can slightly change image quality; choose a higher quality setting in the tool to limit the difference. Your original stays unchanged.</div>
-      <a class="primary-button" href="/#tool">Remove metadata from a JPEG</a>
-      <h2>How to strip EXIF data from a JPEG</h2>
+    <article class="format-detail format-tool-page">
+      <p class="eyebrow">JPG · JPEG · Free · No upload</p>
+      <h1>JPEG EXIF remover</h1>
+      <p>Remove EXIF data, GPS coordinates and camera details from JPG and JPEG photos. Add one photo or a batch: the tool shows what each one contains, then saves a clean copy in your browser.</p>
+    <section class="tool-card" id="tool" aria-labelledby="tool-heading">
+      <div class="tool-heading">
+        <div>
+          <p class="eyebrow">JPEG · PNG · WebP · HEIC</p>
+          <h2 id="tool-heading">Remove EXIF data from JPEG photos</h2>
+        </div>
+        <span class="local-badge"><span aria-hidden="true">✓</span> Processed locally</span>
+      </div>
+
+      <label class="drop-zone" id="drop-zone" for="image-file">
+        <span class="upload-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" focusable="false"><path d="M16 21V5m0 0L9.5 11.5M16 5l6.5 6.5M6 20v6h20v-6"/></svg>
+        </span>
+        <span class="drop-title">Choose photos or drop them here</span>
+        <span class="drop-caption">JPEG, PNG, WebP or HEIC · Up to 20 MB each · Multiple photos OK</span>
+        <input id="image-file" type="file" multiple accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif">
+      </label>
+
+      <ul class="file-list" id="file-list" aria-label="Selected photos" hidden></ul>
+      <div class="file-actions" id="file-actions" hidden>
+        <button class="text-button" type="button" id="download-all" hidden>Download all</button>
+        <button class="text-button" type="button" id="clear-files">Clear all</button>
+      </div>
+
+      <div class="quality-control" id="quality-control" hidden>
+        <label for="quality">JPEG / WebP output quality <output id="quality-value" for="quality">92%</output></label>
+        <input id="quality" type="range" min="60" max="100" value="92">
+        <p>Higher quality means a larger file. PNG output is lossless and ignores this setting.</p>
+      </div>
+
+      <button class="primary-button" type="button" id="clean-button" disabled>Remove metadata</button>
+      <p class="status-message" id="status-message" role="status" aria-live="polite"></p>
+      <p class="privacy-note">Photos are processed in this browser tab and never uploaded. Your originals stay unchanged.</p>
+    </section>
+
+      <h2>What metadata is stored in a JPEG?</h2>
+      <p>JPEG files keep metadata in “application segments” placed before the image data. Most phones and cameras write several of them:</p>
       <ul>
-        <li>Open the image metadata remover and select a JPG or JPEG file.</li>
-        <li>Adjust output quality if you want, then choose “Remove metadata.”</li>
-        <li>Save the new copy. The original image on your device is not modified.</li>
+        <li><strong>EXIF (APP1):</strong> camera make and model, date and time taken, exposure settings, orientation and, when location services are on, GPS latitude, longitude and altitude. EXIF often also holds a small embedded thumbnail of the original photo.</li>
+        <li><strong>XMP (APP1):</strong> added by editors such as Lightroom and Photoshop. It can record editing history, ratings, keywords and the creator’s name.</li>
+        <li><strong>IPTC (APP13):</strong> captions, keywords, copyright and contact details, common in news and stock photos.</li>
+        <li><strong>Comments (COM):</strong> free-text notes written by some software.</li>
       </ul>
-      <h2>JPEG EXIF removal in your browser</h2>
-      <p>Image processing runs in your browser using built-in image APIs and does not send the photo to an image-processing service. JPEG EXIF removal works when your browser can decode and export JPEG images.</p>
+      <p>The tool above reads these segments and lists what it finds, so you can see whether a photo carries GPS location before you share it.</p>
+      <h2>How to remove EXIF data from a JPEG</h2>
+      <ol>
+        <li>Choose or drop one or more JPG files into the tool above.</li>
+        <li>Check the metadata it found. GPS location is highlighted in red.</li>
+        <li>Leave the quality at 92% or raise it, then select “Remove metadata”.</li>
+        <li>Download the clean copy. It is named <code>photo-metadata-removed.jpg</code> and your original is not changed.</li>
+      </ol>
+      <h2>Does removing EXIF reduce JPEG quality?</h2>
+      <p>This tool creates the clean copy by redrawing the image and saving a new JPEG, so the picture is re-compressed once. At 92% or above the difference is very hard to see. The clean copy can be larger than the original, because phones often save photos at a lower quality than 92%. If you want a smaller file, lower the quality slider to around 80–85%. If you need a byte-for-byte lossless edit, a desktop tool such as ExifTool (<code>exiftool -all= photo.jpg</code>) can strip metadata without re-compressing.</p>
+      <h2>Will the photo still be the right way up?</h2>
+      <p>Yes. Phones often store photos sideways and use an EXIF “orientation” tag to rotate them for display. The tool applies that rotation to the pixels before removing the tag, so the clean copy displays the same way as the original.</p>
+      <p>Want to look before you clean? Use the <a href="/metadata-viewer/">photo metadata viewer</a> to see every common field, or read <a href="/guides/what-is-exif-data/">what EXIF data is</a>.</p>
+      <h2>Other formats</h2>
+      <p><a href="/pages/png-metadata-remover/">PNG</a> · <a href="/pages/webp-metadata-remover/">WebP</a> · <a href="/pages/heic-metadata-remover/">HEIC</a> · <a href="/">all formats</a></p>
     </article>
   </main>
-  <footer class="site-footer"><a class="brand" href="/">Image Metadata Remover</a><p>Image metadata processing runs in your browser.</p><a href="/privacy/">Privacy &amp; limitations</a><span class="footer-formats">JPEG · PNG · WebP</span></footer>
+  <footer class="site-footer"><a class="brand" href="/">Image Metadata Remover</a><p>Photos are processed in your browser and never uploaded.</p><a href="/privacy/">Privacy &amp; limitations</a><span class="footer-formats">JPEG · PNG · WebP · HEIC</span></footer>
 </body>
 </html>

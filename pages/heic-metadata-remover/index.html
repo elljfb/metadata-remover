@@ -3,33 +3,89 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Looking for a HEIC metadata remover? Image Metadata Remover does not currently support HEIC or HEIF, and will not upload your photo for conversion.">
-  <title>HEIC Metadata Remover — Current Support and Privacy</title>
+  <meta name="description" content="Remove metadata and GPS location from iPhone HEIC photos in your browser. Works in browsers that can open HEIC, such as recent Safari. Saved as JPEG, no upload.">
+  <meta name="theme-color" content="#f4f6f8">
+  <title>HEIC Metadata Remover — Remove Location from iPhone Photos</title>
   <link rel="canonical" href="https://imagemetadataremover.tools/pages/heic-metadata-remover/">
   <link rel="icon" href="../../favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="../../styles.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Image Metadata Remover">
+  <meta property="og:title" content="HEIC Metadata Remover — Remove Location from iPhone Photos">
+  <meta property="og:description" content="Remove metadata and GPS location from iPhone HEIC photos in your browser. Works in browsers that can open HEIC, such as recent Safari. Saved as JPEG, no upload.">
+  <meta property="og:url" content="https://imagemetadataremover.tools/pages/heic-metadata-remover/">
+  <meta property="og:image" content="https://imagemetadataremover.tools/images/og-image.jpg">
+  <script src="../../metadata-viewer.js" defer></script>
+  <script src="../../app.js" defer></script>
   <script src="https://analytics.ahrefs.com/analytics.js" data-key="3HFCD3iN6Rl4ziVeqMb22g" async></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <a class="brand" href="/">Image Metadata Remover</a>
-    <nav aria-label="Main navigation"><a href="/#tool">Remove metadata</a><a href="/#formats">Formats</a><a href="/#faqs">FAQs</a><a href="/privacy/">Privacy</a></nav>
+    <nav aria-label="Main navigation"><a href="/">Remove metadata</a><a href="/metadata-viewer/">View metadata</a><a href="/#formats">Formats</a><a href="/#faqs">FAQs</a><a href="/privacy/">Privacy</a></nav>
   </header>
   <main class="subpage-main" id="main">
     <p class="breadcrumb"><a href="/">Home</a> / HEIC metadata remover</p>
-    <article class="format-detail unsupported">
-      <p class="eyebrow">HEIC · HEIF · Not currently supported</p>
-      <h1>HEIC metadata remover: support status</h1>
-      <p>Looking for a HEIC metadata remover for iPhone photos? This tool does not currently decode or re-encode HEIC / HEIF files. We do not accept these files, claim to clean them, or upload them to another service.</p>
-      <div class="callout"><strong>Honest format support:</strong> This tool currently supports JPEG, PNG, and WebP when your browser can decode and export the selected format. HEIC / HEIF processing is not available.</div>
+    <article class="format-detail format-tool-page">
+      <p class="eyebrow">HEIC · HEIF · iPhone photos</p>
+      <h1>HEIC metadata remover</h1>
+      <p>iPhones save photos as HEIC by default, and they usually include the GPS location where the photo was taken. If your browser can open HEIC files, this tool removes that metadata and saves a clean JPEG copy, without uploading anything.</p>
+    <section class="tool-card" id="tool" aria-labelledby="tool-heading">
+      <div class="tool-heading">
+        <div>
+          <p class="eyebrow">JPEG · PNG · WebP · HEIC</p>
+          <h2 id="tool-heading">Remove metadata from HEIC photos</h2>
+        </div>
+        <span class="local-badge"><span aria-hidden="true">✓</span> Processed locally</span>
+      </div>
+
+      <label class="drop-zone" id="drop-zone" for="image-file">
+        <span class="upload-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" focusable="false"><path d="M16 21V5m0 0L9.5 11.5M16 5l6.5 6.5M6 20v6h20v-6"/></svg>
+        </span>
+        <span class="drop-title">Choose photos or drop them here</span>
+        <span class="drop-caption">JPEG, PNG, WebP or HEIC · Up to 20 MB each · Multiple photos OK</span>
+        <input id="image-file" type="file" multiple accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif">
+      </label>
+
+      <ul class="file-list" id="file-list" aria-label="Selected photos" hidden></ul>
+      <div class="file-actions" id="file-actions" hidden>
+        <button class="text-button" type="button" id="download-all" hidden>Download all</button>
+        <button class="text-button" type="button" id="clear-files">Clear all</button>
+      </div>
+
+      <div class="quality-control" id="quality-control" hidden>
+        <label for="quality">JPEG / WebP output quality <output id="quality-value" for="quality">92%</output></label>
+        <input id="quality" type="range" min="60" max="100" value="92">
+        <p>Higher quality means a larger file. PNG output is lossless and ignores this setting.</p>
+      </div>
+
+      <button class="primary-button" type="button" id="clean-button" disabled>Remove metadata</button>
+      <p class="status-message" id="status-message" role="status" aria-live="polite"></p>
+      <p class="privacy-note">Photos are processed in this browser tab and never uploaded. Your originals stay unchanged.</p>
+    </section>
+
+      <div class="callout"><strong>Browser support:</strong> HEIC decoding is built into recent versions of Safari on iPhone, iPad and Mac. Chrome, Edge and Firefox on Windows and Android generally can’t open HEIC, so the tool will tell you if your browser can’t read the file.</div>
       <h2>How to remove metadata from an iPhone photo</h2>
-      <p>Some iPhone photos are HEIC / HEIF and cannot be processed by this tool. If you already have a JPEG or PNG copy, you can select that file here. Converting a HEIC photo to another format first may change image quality and does not, by itself, guarantee metadata has been removed.</p>
-      <p>For a HEIC file, use a conversion or metadata-removal method only if you can verify it processes the file locally and preserves the privacy you expect. Do not select sensitive photos in an online converter unless you are comfortable with its upload and retention practices.</p>
-      <h2>Supported formats</h2>
-      <p>You can remove metadata from compatible JPEG, PNG, and WebP images with our <a href="/#tool">browser-based image metadata remover</a>. Files are processed on your device.</p>
+      <ol>
+        <li>Open this page in Safari on your iPhone, iPad or Mac.</li>
+        <li>Choose your photos. iOS may automatically convert them to JPEG when you pick them, which is fine: either way they work here.</li>
+        <li>Select “Remove metadata” and save the clean copy. It is saved as JPEG, which almost every app and website accepts.</li>
+      </ol>
+      <h2>Why the clean copy is a JPEG</h2>
+      <p>Browsers can read HEIC in some cases but can’t save it. Converting to JPEG at high quality keeps the photo looking the same and makes it easy to share anywhere.</p>
+      <h2>Other ways to stop iPhone photos sharing your location</h2>
+      <ul>
+        <li><strong>When sharing:</strong> in the iOS share sheet, tap <strong>Options</strong> at the top and turn off <strong>Location</strong> before sending.</li>
+        <li><strong>For future photos:</strong> go to Settings → Privacy &amp; Security → Location Services → Camera and choose <strong>Never</strong>.</li>
+        <li><strong>Using Windows, Android or Chrome?</strong> Export the photo as JPEG first (for example, in the Photos app), then use the <a href="/pages/jpeg-exif-remover/">JPEG EXIF remover</a>.</li>
+      </ul>
+      <p>The tool can’t preview metadata inside HEIC files, but the clean copy is built from the image pixels only, so the original EXIF and GPS data is not carried over. Read more about <a href="/guides/remove-location-from-photos/">removing location data from photos</a>.</p>
+      <h2>Other formats</h2>
+      <p><a href="/pages/jpeg-exif-remover/">JPEG</a> · <a href="/pages/png-metadata-remover/">PNG</a> · <a href="/pages/webp-metadata-remover/">WebP</a> · <a href="/">all formats</a></p>
     </article>
   </main>
-  <footer class="site-footer"><a class="brand" href="/">Image Metadata Remover</a><p>Image metadata processing runs in your browser.</p><a href="/privacy/">Privacy &amp; limitations</a><span class="footer-formats">JPEG · PNG · WebP</span></footer>
+  <footer class="site-footer"><a class="brand" href="/">Image Metadata Remover</a><p>Photos are processed in your browser and never uploaded.</p><a href="/privacy/">Privacy &amp; limitations</a><span class="footer-formats">JPEG · PNG · WebP · HEIC</span></footer>
 </body>
 </html>

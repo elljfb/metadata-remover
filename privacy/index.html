@@ -36,7 +36,8 @@
       <ul>
         <li>JPEG and WebP are re-encoded by the browser. Re-encoding can reduce image quality; the quality slider controls the requested output quality.</li>
         <li>PNG output is lossless for the image pixels and preserves transparency.</li>
-        <li>HEIC and HEIF are not supported. The image-processing tool rejects them and does not convert them.</li>
+        <li>HEIC and HEIF are processed only if your browser can decode them (for example, recent Safari). The clean copy is saved as JPEG. Nothing is uploaded or converted elsewhere; if the browser cannot open the file, the tool shows an error.</li>
+        <li>Before cleaning, the tool reads the selected file locally to list common metadata it contains. After cleaning, it reads the new file to check that no EXIF or GPS data remains.</li>
         <li>Your browser must be able to decode and export the selected format. The tool has a 20 MB file limit and a 40-megapixel processing limit.</li>
       </ul>
       <h2>What metadata removal means</h2>
@@ -49,7 +50,7 @@
     <a class="brand" href="/">Image Metadata Remover</a>
     <p>Local image processing. Ahrefs Analytics disclosed in this privacy page.</p>
     <a href="/">Home</a>
-    <span class="footer-formats">JPEG · PNG · WebP</span>
+    <span class="footer-formats">JPEG · PNG · WebP · HEIC</span>
   </footer>
 </body>
 </html>

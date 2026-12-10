@@ -3,30 +3,170 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Do WhatsApp, Instagram, or Facebook remove photo metadata? Learn why app behavior varies and how to make a clean copy before posting.">
-  <title>Do WhatsApp, Instagram, and Facebook Remove Photo Metadata?</title>
+  <meta name="description" content="Which apps strip EXIF and GPS data from photos and which keep it? WhatsApp, Instagram, Facebook, X, iMessage, Telegram, email and cloud links compared, plus how to test it yourself.">
+  <meta name="theme-color" content="#f4f6f8">
+  <title>Do WhatsApp, Instagram &amp; Facebook Remove Photo Metadata?</title>
   <link rel="canonical" href="https://imagemetadataremover.tools/guides/social-media-metadata/">
   <link rel="icon" href="../../favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="../../styles.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Image Metadata Remover">
+  <meta property="og:title" content="Do WhatsApp, Instagram and Facebook remove photo metadata?">
+  <meta property="og:description" content="Which apps strip EXIF and GPS data from photos and which keep it? WhatsApp, Instagram, Facebook, X, iMessage, Telegram, email and cloud links compared, plus how to test it yourself.">
+  <meta property="og:url" content="https://imagemetadataremover.tools/guides/social-media-metadata/">
+  <meta property="og:image" content="https://imagemetadataremover.tools/images/og-image.jpg">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Do WhatsApp, Instagram and Facebook remove photo metadata?",
+      "description": "Which apps strip EXIF and GPS data from photos and which keep it? WhatsApp, Instagram, Facebook, X, iMessage, Telegram, email and cloud links compared, plus how to test it yourself.",
+      "dateModified": "2026-12-10",
+      "mainEntityOfPage": "https://imagemetadataremover.tools/guides/social-media-metadata/",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Image Metadata Remover",
+        "url": "https://imagemetadataremover.tools/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://imagemetadataremover.tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Social media and photo metadata",
+          "item": "https://imagemetadataremover.tools/guides/social-media-metadata/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does WhatsApp remove location from photos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually, when you send a picture as a normal photo, because WhatsApp recompresses it. If you send it as a document, the original file and its metadata, including GPS location, are sent unchanged."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Instagram remove EXIF data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Instagram usually strips EXIF data, including GPS, from the photos other people see. Instagram itself still receives your original upload."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does iMessage send photo location?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It can. On iPhone, tap Options at the top of the share sheet and turn off Location before sending, or clean the photo first."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does emailing a photo remove metadata?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually not. Email attachments are normally sent as the original file, so EXIF and GPS data are included unless your mail app resizes the image."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
   <script src="https://analytics.ahrefs.com/analytics.js" data-key="3HFCD3iN6Rl4ziVeqMb22g" async></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header"><a class="brand" href="/">Image Metadata Remover</a><nav aria-label="Main navigation"><a href="/#tool">Remove metadata</a><a href="/#formats">Formats</a><a href="/#faqs">FAQs</a><a href="/privacy/">Privacy</a></nav></header>
+  <header class="site-header">
+    <a class="brand" href="/">Image Metadata Remover</a>
+    <nav aria-label="Main navigation"><a href="/">Remove metadata</a><a href="/metadata-viewer/">View metadata</a><a href="/#formats">Formats</a><a href="/#faqs">FAQs</a><a href="/privacy/">Privacy</a></nav>
+  </header>
   <main class="subpage-main" id="main">
     <p class="breadcrumb"><a href="/">Home</a> / Social media and photo metadata</p>
     <article class="format-detail">
       <p class="eyebrow">Photo privacy guide</p>
-      <h1>Do WhatsApp, Instagram, and Facebook remove photo metadata?</h1>
-      <p>Social apps may resize, recompress, or otherwise transform images, but whether metadata is retained can vary by service, feature, upload route, and app version. A platform’s current behavior is not a dependable privacy guarantee for every photo.</p>
-      <h2>Prepare a clean copy before sharing</h2>
-      <p>If you want to avoid sharing embedded GPS, capture, or device metadata, remove it before uploading. Image Metadata Remover creates a new JPEG, PNG, or WebP image in your browser. The image-processing code handles the file locally.</p>
+      <h1>Do WhatsApp, Instagram and Facebook remove photo metadata?</h1>
+      <p class="updated">Updated 10 December 2026</p>
+      <p><strong>Short answer:</strong> most big social networks remove EXIF and GPS data from the copy of a photo that other people see. But many common ways of sharing keep everything: sending a photo as a file, by email, as a cloud link, or by AirDrop or iMessage. The upload method matters as much as the app.</p>
+      <h2>Which apps keep photo metadata?</h2>
+      <p>This table shows typical behaviour when we wrote this guide. Apps change, so treat it as a guide rather than a guarantee, and <a href="#test-it-yourself">test it yourself</a> if it matters.</p>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>How you share</th><th>Metadata others receive</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Facebook / Instagram post</td><td>Usually removed</td><td>Images are re-processed and EXIF is stripped from the displayed copy. The platform itself may still read and store the data when you upload.</td></tr>
+          <tr><td>X (Twitter) post</td><td>Usually removed</td><td>Uploaded photos are re-processed and EXIF location is stripped.</td></tr>
+          <tr><td>WhatsApp: sent as a photo</td><td>Usually removed</td><td>Photos are recompressed, which normally drops EXIF.</td></tr>
+          <tr><td>WhatsApp: sent as a document</td><td><strong>Kept</strong></td><td>The original file is sent unchanged, metadata included.</td></tr>
+          <tr><td>Telegram: compressed photo</td><td>Usually removed</td><td>“Send as file” / uncompressed sends the original with metadata.</td></tr>
+          <tr><td>Signal</td><td>Usually removed</td><td>Signal strips metadata from photos it sends.</td></tr>
+          <tr><td>iMessage / AirDrop</td><td><strong>Often kept</strong></td><td>Location can be included. Use <strong>Options → Location</strong> in the iOS share sheet to turn it off.</td></tr>
+          <tr><td>Email attachment</td><td><strong>Kept</strong></td><td>The file is sent as-is unless your mail app resizes it.</td></tr>
+          <tr><td>Google Drive / Dropbox / iCloud link</td><td><strong>Kept</strong></td><td>People who download the file get the original, metadata included.</td></tr>
+          <tr><td>Forums, blogs, your own website</td><td>Varies</td><td>Depends on the software. Many small sites serve the original file.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <figure class="guide-figure">
+        <img src="/images/guides/whatsapp-photo-vs-document.webp" width="1200" height="675" alt="WhatsApp sending a picture as a photo versus as a document" loading="lazy" decoding="async">
+        <figcaption>In WhatsApp, a photo sent as a document keeps its original metadata.</figcaption>
+      </figure>
+      <h2>“Removed” doesn’t mean the platform never saw it</h2>
+      <p>When a network strips EXIF from a published photo, it protects you from other users, not from the platform. The service receives your original upload and may read the location and device details before removing them. If you don’t want a company to have that data either, clean the photo before uploading.</p>
+      <h2 id="test-it-yourself">How to test an app yourself</h2>
+      <ol>
+        <li>Take a photo with location turned on, somewhere that isn’t sensitive.</li>
+        <li>Check it with the <a href="/metadata-viewer/">photo metadata viewer</a>: you should see <strong>GPS coordinates</strong>.</li>
+        <li>Share it the way you normally would, for example to a second account or a friend who agrees to help.</li>
+        <li>Download the received copy and check it in the viewer again. If GPS coordinates still appear, that sharing route keeps location.</li>
+      </ol>
+      <figure class="guide-figure">
+        <img src="/images/guides/metadata-viewer-results.webp" width="1200" height="1313" alt="Photo metadata viewer showing GPS coordinates and camera model for a test photo" loading="lazy" decoding="async">
+        <figcaption>The metadata viewer shows whether a received copy still contains GPS coordinates.</figcaption>
+      </figure>
+      <h2>The simple rule</h2>
+      <p>Clean the photo before it leaves your device, then it doesn’t matter how the app handles it. The <a href="/">image metadata remover</a> does this in your browser, for one photo or a batch, without uploading anything.</p>
       <a class="primary-button" href="/#tool">Clean a photo before sharing</a>
-      <h2>Check the actual image, too</h2>
-      <p>A clean metadata file can still reveal a location or identity through visible details. Check backgrounds, signs, screens, documents, reflections, and faces before posting. Also review the privacy controls offered by the service you use.</p>
-      <p>App behavior changes over time, so this guide does not promise that any specific platform always keeps or removes metadata. If the file’s metadata matters, make a clean copy yourself instead of relying on automatic processing.</p>
+      <h2>Check what’s visible too</h2>
+      <p>No metadata tool can hide what’s in the picture. Before posting, look for house numbers, street signs, school uniforms, car number plates, documents, screens and reflections.</p>
+
+      <h2>Frequently asked questions</h2>
+      <h3>Does WhatsApp remove location from photos?</h3>
+      <p>Usually, when you send a picture as a normal photo, because WhatsApp recompresses it. If you send it as a document, the original file and its metadata, including GPS location, are sent unchanged.</p>
+      <h3>Does Instagram remove EXIF data?</h3>
+      <p>Instagram usually strips EXIF data, including GPS, from the photos other people see. Instagram itself still receives your original upload.</p>
+      <h3>Does iMessage send photo location?</h3>
+      <p>It can. On iPhone, tap Options at the top of the share sheet and turn off Location before sending, or clean the photo first.</p>
+      <h3>Does emailing a photo remove metadata?</h3>
+      <p>Usually not. Email attachments are normally sent as the original file, so EXIF and GPS data are included unless your mail app resizes the image.</p>
+      <section class="related-guides">
+        <h2>Related guides</h2>
+        <ul>
+          <li><a href="/guides/check-photo-metadata/">How to check what metadata is in a photo</a></li>
+          <li><a href="/guides/remove-location-from-photos/">How to remove location data from photos</a></li>
+          <li><a href="/guides/what-is-exif-data/">What is EXIF data?</a></li>
+          <li><a href="/guides/marketplace-photo-privacy/">Selling online? Check your photos first</a></li>
+          <li><a href="/guides/is-it-safe-to-remove-exif/">Is it safe to remove EXIF data?</a></li>
+          <li><a href="/metadata-viewer/">Photo metadata viewer</a></li>
+        </ul>
+      </section>
     </article>
   </main>
-  <footer class="site-footer"><a class="brand" href="/">Image Metadata Remover</a><p>Image metadata processing runs in your browser.</p><a href="/privacy/">Privacy &amp; limitations</a><span class="footer-formats">JPEG · PNG · WebP</span></footer>
+  <footer class="site-footer"><a class="brand" href="/">Image Metadata Remover</a><p>Photos are processed in your browser and never uploaded.</p><a href="/privacy/">Privacy &amp; limitations</a><span class="footer-formats">JPEG · PNG · WebP · HEIC</span></footer>
 </body>
 </html>

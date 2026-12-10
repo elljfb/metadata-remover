@@ -27,6 +27,10 @@
         <li>Look for camera, date, and location entries in the list. Not every field is shown for every format, and the tab may not expose XMP or other less common metadata.</li>
       </ul>
       <p>If the image is open in another Windows app, its Info panel may show a different selection of details. Check the original file’s Properties rather than relying only on a thumbnail or preview.</p>
+      <figure class="guide-figure">
+        <img src="/images/guides/windows-photo-properties-details.webp" width="1200" height="675" alt="Windows photo Properties Details tab showing camera model and GPS coordinates" loading="lazy" decoding="async">
+        <figcaption>Windows: right-click → Properties → Details shows camera and GPS fields.</figcaption>
+      </figure>
       <h2>View photo information on a Mac</h2>
       <ul>
         <li>Open the image in <strong>Preview</strong>.</li>
@@ -59,6 +63,10 @@
       <p>For a more detailed inspection, use a reputable desktop metadata utility such as ExifTool. If you already have it installed, the read-only command <code>exiftool -a -G1 -s photo.jpg</code> lists recognized fields with their groups. Replace <code>photo.jpg</code> with the path to your image. Review the output locally for a sensitive photo, and avoid sending private images to an unfamiliar online metadata checker.</p>
       <h2>Use our photo metadata viewer</h2>
       <p>To inspect common EXIF fields in a JPEG, PNG, or WebP, use our <a href="/metadata-viewer/">photo metadata viewer</a>. It displays supported camera, capture, and GPS fields and detects selected other metadata blocks. It is not a complete forensic audit, so a result with no fields does not prove that no other metadata exists. The viewer code reads the file locally and does not upload it; the page also loads Ahrefs Analytics, so review our <a href="/privacy/">privacy disclosure</a> before selecting a sensitive image. HEIC / HEIF is not supported.</p>
+      <figure class="guide-figure">
+        <img src="/images/guides/metadata-viewer-results.webp" width="1200" height="1313" alt="Photo metadata viewer results listing camera, date taken and GPS coordinates for a photo" loading="lazy" decoding="async">
+        <figcaption>The photo metadata viewer lists common fields, including GPS coordinates, without uploading the photo.</figcaption>
+      </figure>
       <h2>Remove metadata before sharing</h2>
       <p>If you do not want to share embedded details, make a clean copy before posting. Our <a href="/#tool">metadata remover</a> creates a new supported image in your browser; the original stays unchanged. Re-encoding can affect JPEG and WebP quality, so check the output and keep the original if you need it.</p>
       <p>Metadata removal cannot hide details visible in the picture itself. Check for house numbers, street signs, documents, screens, faces, reflections, or other identifying clues. For location-specific steps, see <a href="/guides/remove-location-from-photos/">how to remove location data from photos</a>.</p>
@@ -66,6 +74,6 @@
       <a class="primary-button" href="/#tool">Create a clean copy of a photo</a>
     </article>
   </main>
-  <footer class="site-footer"><a class="brand" href="/">Image Metadata Remover</a><p>Image metadata processing runs in your browser.</p><a href="/privacy/">Privacy &amp; limitations</a><span class="footer-formats">JPEG · PNG · WebP</span></footer>
+  <footer class="site-footer"><a class="brand" href="/">Image Metadata Remover</a><p>Photos are processed in your browser and never uploaded.</p><a href="/privacy/">Privacy &amp; limitations</a><span class="footer-formats">JPEG · PNG · WebP · HEIC</span></footer>
 </body>
 </html>

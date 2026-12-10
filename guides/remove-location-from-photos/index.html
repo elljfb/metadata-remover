@@ -3,31 +3,175 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Learn how to remove location data from photos before sharing. Strip embedded GPS data from JPEG, PNG, and WebP images locally in your browser.">
-  <title>How to Remove Location Data from Photos Before Sharing</title>
+  <meta name="description" content="Step-by-step: remove GPS location data from photos on iPhone, Android, Windows and Mac, stop your camera saving location, and clean photos in your browser before sharing.">
+  <meta name="theme-color" content="#f4f6f8">
+  <title>How to Remove Location from Photos (iPhone, Android, Windows, Mac)</title>
   <link rel="canonical" href="https://imagemetadataremover.tools/guides/remove-location-from-photos/">
   <link rel="icon" href="../../favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="../../styles.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Image Metadata Remover">
+  <meta property="og:title" content="How to remove location data from photos">
+  <meta property="og:description" content="Step-by-step: remove GPS location data from photos on iPhone, Android, Windows and Mac, stop your camera saving location, and clean photos in your browser before sharing.">
+  <meta property="og:url" content="https://imagemetadataremover.tools/guides/remove-location-from-photos/">
+  <meta property="og:image" content="https://imagemetadataremover.tools/images/og-image.jpg">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "How to remove location data from photos",
+      "description": "Step-by-step: remove GPS location data from photos on iPhone, Android, Windows and Mac, stop your camera saving location, and clean photos in your browser before sharing.",
+      "dateModified": "2026-12-10",
+      "mainEntityOfPage": "https://imagemetadataremover.tools/guides/remove-location-from-photos/",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Image Metadata Remover",
+        "url": "https://imagemetadataremover.tools/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://imagemetadataremover.tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Remove location from photos",
+          "item": "https://imagemetadataremover.tools/guides/remove-location-from-photos/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does a screenshot contain location data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually not. Screenshots are new images created by your device, so they don’t normally include the GPS location of the original photo. They can still show visible location clues, and some devices add other metadata."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do social media sites remove location from photos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Large platforms such as Facebook and Instagram usually remove embedded location from the image they display. But behaviour varies by app and upload method, and sending a photo as a file or by email usually keeps everything. See our guide to social media and photo metadata."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I remove location from many photos at once?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Choose or drop up to 50 photos into the image metadata remover and clean them in one go. On iPhone, the share sheet’s Options → Location toggle also applies to every selected photo."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
   <script src="https://analytics.ahrefs.com/analytics.js" data-key="3HFCD3iN6Rl4ziVeqMb22g" async></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header"><a class="brand" href="/">Image Metadata Remover</a><nav aria-label="Main navigation"><a href="/#tool">Remove metadata</a><a href="/#formats">Formats</a><a href="/#faqs">FAQs</a><a href="/privacy/">Privacy</a></nav></header>
+  <header class="site-header">
+    <a class="brand" href="/">Image Metadata Remover</a>
+    <nav aria-label="Main navigation"><a href="/">Remove metadata</a><a href="/metadata-viewer/">View metadata</a><a href="/#formats">Formats</a><a href="/#faqs">FAQs</a><a href="/privacy/">Privacy</a></nav>
+  </header>
   <main class="subpage-main" id="main">
-    <p class="breadcrumb"><a href="/">Home</a> / Remove photo location data</p>
+    <p class="breadcrumb"><a href="/">Home</a> / Remove location from photos</p>
     <article class="format-detail">
       <p class="eyebrow">Photo privacy guide</p>
-      <h1>How to remove location data from photos before sharing</h1>
-      <p>Some camera and phone photos contain GPS coordinates that can reveal where they were taken. Before sharing an image publicly, remove the embedded GPS metadata if you do not want to disclose its location.</p>
-      <h2>Remove GPS data from an image</h2>
-      <p>Choose a JPEG, PNG, or WebP photo in Image Metadata Remover and select “Remove metadata.” Your browser makes a clean copy from the image pixels, without carrying over the original embedded EXIF or GPS fields. The file is not sent to an image-processing server.</p>
-      <a class="primary-button" href="/#tool">Remove location data from a photo</a>
-      <h2>Metadata is not the same as visible content</h2>
-      <p>Removing metadata will not blur a street sign, hide a house number, or remove a location shown in the pixels. Review the picture itself before you post it. A social network may also handle metadata differently depending on its app and upload path, so do not rely on it to remove location data for you.</p>
-      <h2>What about iPhone HEIC photos?</h2>
-      <p>Many iPhone images may be HEIC / HEIF, which this tool does not currently support. We will not upload or convert unsupported HEIC files. Use the tool only with a compatible JPEG, PNG, or WebP copy.</p>
+      <h1>How to remove location data from photos</h1>
+      <p class="updated">Updated 10 December 2026</p>
+      <p>Most phones can save the exact GPS coordinates of where each photo was taken, often accurate to a few metres. If you share the original file, anyone who opens its metadata can see that location. This guide covers three things: removing location from a photo you already have, sharing without location, and stopping your camera saving it in future.</p>
+      <h2>The quickest way: any device, any browser</h2>
+      <ol>
+        <li>Open the <a href="/">image metadata remover</a> and choose your photos.</li>
+        <li>Check the list. Any photo with GPS data shows its coordinates in red.</li>
+        <li>Select <strong>Remove metadata</strong> and download the clean copies. They contain no GPS, EXIF or other embedded metadata, and your originals stay unchanged.</li>
+      </ol>
+      <p>The photos are processed in your browser and never uploaded. This works for JPEG, PNG and WebP everywhere, and for iPhone HEIC photos in Safari.</p>
+      <a class="primary-button" href="/#tool">Remove location from a photo</a>
+      <figure class="guide-figure">
+        <img src="/images/guides/remove-location-tool.webp" width="1200" height="669" alt="Image Metadata Remover showing a photo's GPS location before cleaning and a confirmation that the clean copy has no GPS data" loading="lazy" decoding="async">
+        <figcaption>The tool highlights GPS coordinates before cleaning and checks the clean copy afterwards.</figcaption>
+      </figure>
+      <h2>Remove location on iPhone or iPad</h2>
+      <h3>Remove location from one photo</h3>
+      <ol>
+        <li>Open the photo in the <strong>Photos</strong> app and swipe up, or tap the <strong>ⓘ</strong> button.</li>
+        <li>Tap <strong>Adjust</strong> next to the map or location.</li>
+        <li>Tap <strong>No Location</strong>.</li>
+      </ol>
+      <p>This changes the photo in your library. Share it straight from Photos afterwards so the copy you send doesn’t include the location.</p>
+      <h3>Share without location, just this once</h3>
+      <ol>
+        <li>Select one or more photos and tap <strong>Share</strong>.</li>
+        <li>Tap <strong>Options</strong> at the top of the share sheet.</li>
+        <li>Turn off <strong>Location</strong>, tap <strong>Done</strong> and share as normal.</li>
+      </ol>
+      <figure class="guide-figure">
+        <img src="/images/guides/iphone-share-options-location.webp" width="1200" height="675" alt="iPhone share sheet Options screen with the Location toggle turned off" loading="lazy" decoding="async">
+        <figcaption>In the iOS share sheet, tap Options and turn off Location before sending.</figcaption>
+      </figure>
+      <h3>Stop the camera saving location</h3>
+      <p>Go to <strong>Settings → Privacy &amp; Security → Location Services → Camera</strong> and choose <strong>Never</strong>. New photos won’t have GPS data. Photos you’ve already taken keep theirs.</p>
+      <h2>Remove location on Android</h2>
+      <p>Menus differ between phone makers, but the options are similar.</p>
+      <ul>
+        <li><strong>Stop saving location:</strong> open your Camera app’s settings and turn off <strong>Location tags</strong>, <strong>Save location</strong> or a similar option.</li>
+        <li><strong>Google Photos:</strong> open a photo, swipe up to the details, and use the edit (pencil) option next to the location to remove it, where your version offers it. In Google Photos settings, you can also hide location data from items you share by link.</li>
+        <li><strong>Samsung Gallery:</strong> many versions let you remove location when sharing, via a <strong>Remove location data</strong> option in the share panel.</li>
+      </ul>
+      <p>If you can’t find the option on your phone, use the browser tool above in Chrome on Android. It works the same way.</p>
+      <h2>Remove location on Windows</h2>
+      <ol>
+        <li>Right-click the photo in File Explorer and choose <strong>Properties</strong>.</li>
+        <li>Open the <strong>Details</strong> tab and select <strong>Remove Properties and Personal Information</strong> at the bottom.</li>
+        <li>Choose <strong>Create a copy with all possible properties removed</strong>, or pick the GPS fields to remove from the original.</li>
+      </ol>
+      <p>Windows can only remove the properties it understands, so check the result with the <a href="/metadata-viewer/">metadata viewer</a>.</p>
+      <h2>Remove location on a Mac</h2>
+      <ol>
+        <li>Open the photo in <strong>Preview</strong>.</li>
+        <li>Choose <strong>Tools → Show Inspector</strong> and open the <strong>ⓘ</strong> tab.</li>
+        <li>If the photo has location data, open the <strong>GPS</strong> section and click <strong>Remove Location Info</strong>.</li>
+      </ol>
+      <p>In the Photos app on Mac, select a photo and choose <strong>Image → Location → Hide Location</strong>.</p>
+      <h2>Metadata isn’t the only way a photo shows location</h2>
+      <p>Removing GPS data won’t hide a street sign, house number, car number plate, school logo or distinctive view in the picture itself. Look at the whole image, including reflections and the background, before you post it publicly.</p>
+
+      <h2>Frequently asked questions</h2>
+      <h3>Does a screenshot contain location data?</h3>
+      <p>Usually not. Screenshots are new images created by your device, so they don’t normally include the GPS location of the original photo. They can still show visible location clues, and some devices add other metadata.</p>
+      <h3>Do social media sites remove location from photos?</h3>
+      <p>Large platforms such as Facebook and Instagram usually remove embedded location from the image they display. But behaviour varies by app and upload method, and sending a photo as a file or by email usually keeps everything. See our guide to social media and photo metadata.</p>
+      <h3>Can I remove location from many photos at once?</h3>
+      <p>Yes. Choose or drop up to 50 photos into the image metadata remover and clean them in one go. On iPhone, the share sheet’s Options → Location toggle also applies to every selected photo.</p>
+      <section class="related-guides">
+        <h2>Related guides</h2>
+        <ul>
+          <li><a href="/guides/check-photo-metadata/">How to check what metadata is in a photo</a></li>
+          <li><a href="/guides/what-is-exif-data/">What is EXIF data?</a></li>
+          <li><a href="/guides/social-media-metadata/">Do WhatsApp, Instagram and Facebook remove metadata?</a></li>
+          <li><a href="/guides/marketplace-photo-privacy/">Selling online? Check your photos first</a></li>
+          <li><a href="/guides/is-it-safe-to-remove-exif/">Is it safe to remove EXIF data?</a></li>
+          <li><a href="/metadata-viewer/">Photo metadata viewer</a></li>
+        </ul>
+      </section>
     </article>
   </main>
-  <footer class="site-footer"><a class="brand" href="/">Image Metadata Remover</a><p>Image metadata processing runs in your browser.</p><a href="/privacy/">Privacy &amp; limitations</a><span class="footer-formats">JPEG · PNG · WebP</span></footer>
+  <footer class="site-footer"><a class="brand" href="/">Image Metadata Remover</a><p>Photos are processed in your browser and never uploaded.</p><a href="/privacy/">Privacy &amp; limitations</a><span class="footer-formats">JPEG · PNG · WebP · HEIC</span></footer>
 </body>
 </html>

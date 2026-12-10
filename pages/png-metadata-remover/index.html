@@ -3,38 +3,92 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Clean PNG metadata in your browser. Remove embedded image metadata with lossless PNG output; your file stays on your device.">
-  <title>PNG Metadata Remover — Clean PNG Images Privately</title>
+  <meta name="description" content="Free PNG metadata remover. Strip tEXt, iTXt, EXIF and XMP chunks, including AI image prompts, from PNG files with lossless output. Runs in your browser.">
+  <meta name="theme-color" content="#f4f6f8">
+  <title>PNG Metadata Remover — Remove Text, EXIF &amp; AI Prompt Data</title>
   <link rel="canonical" href="https://imagemetadataremover.tools/pages/png-metadata-remover/">
   <link rel="icon" href="../../favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="../../styles.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Image Metadata Remover">
+  <meta property="og:title" content="PNG Metadata Remover — Remove Text, EXIF & AI Prompt Data">
+  <meta property="og:description" content="Free PNG metadata remover. Strip tEXt, iTXt, EXIF and XMP chunks, including AI image prompts, from PNG files with lossless output. Runs in your browser.">
+  <meta property="og:url" content="https://imagemetadataremover.tools/pages/png-metadata-remover/">
+  <meta property="og:image" content="https://imagemetadataremover.tools/images/og-image.jpg">
+  <script src="../../metadata-viewer.js" defer></script>
+  <script src="../../app.js" defer></script>
   <script src="https://analytics.ahrefs.com/analytics.js" data-key="3HFCD3iN6Rl4ziVeqMb22g" async></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <a class="brand" href="/">Image Metadata Remover</a>
-    <nav aria-label="Main navigation"><a href="/#tool">Remove metadata</a><a href="/#formats">Formats</a><a href="/#faqs">FAQs</a><a href="/privacy/">Privacy</a></nav>
+    <nav aria-label="Main navigation"><a href="/">Remove metadata</a><a href="/metadata-viewer/">View metadata</a><a href="/#formats">Formats</a><a href="/#faqs">FAQs</a><a href="/privacy/">Privacy</a></nav>
   </header>
   <main class="subpage-main" id="main">
     <p class="breadcrumb"><a href="/">Home</a> / PNG metadata remover</p>
-    <article class="format-detail">
-      <p class="eyebrow">PNG · Processed on your device</p>
-      <h1>Remove metadata from PNG images</h1>
-      <p>This PNG metadata remover redraws your image in your browser and creates a new PNG copy. Embedded text, editing details, location fields, and other metadata from the original are not copied into the output.</p>
-      <p>PNG is commonly used for screenshots, illustrations, and images with transparency. Browser PNG output is lossless, and the transparent areas are retained. The output may include basic encoder information, but not the original photo metadata.</p>
-      <div class="callout"><strong>Good to know:</strong> Metadata removal does not hide identifying details that are visible in the image itself, such as a name, address, or face.</div>
-      <a class="primary-button" href="/#tool">Remove metadata from a PNG</a>
-      <h2>Clean a PNG image in three steps</h2>
+    <article class="format-detail format-tool-page">
+      <p class="eyebrow">PNG · Lossless · No upload</p>
+      <h1>PNG metadata remover</h1>
+      <p>Remove text chunks, EXIF, XMP and other metadata from PNG images. Output is lossless, so the pixels and transparency are kept exactly while the hidden data is left behind.</p>
+    <section class="tool-card" id="tool" aria-labelledby="tool-heading">
+      <div class="tool-heading">
+        <div>
+          <p class="eyebrow">JPEG · PNG · WebP · HEIC</p>
+          <h2 id="tool-heading">Remove metadata from PNG files</h2>
+        </div>
+        <span class="local-badge"><span aria-hidden="true">✓</span> Processed locally</span>
+      </div>
+
+      <label class="drop-zone" id="drop-zone" for="image-file">
+        <span class="upload-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" focusable="false"><path d="M16 21V5m0 0L9.5 11.5M16 5l6.5 6.5M6 20v6h20v-6"/></svg>
+        </span>
+        <span class="drop-title">Choose photos or drop them here</span>
+        <span class="drop-caption">JPEG, PNG, WebP or HEIC · Up to 20 MB each · Multiple photos OK</span>
+        <input id="image-file" type="file" multiple accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif">
+      </label>
+
+      <ul class="file-list" id="file-list" aria-label="Selected photos" hidden></ul>
+      <div class="file-actions" id="file-actions" hidden>
+        <button class="text-button" type="button" id="download-all" hidden>Download all</button>
+        <button class="text-button" type="button" id="clear-files">Clear all</button>
+      </div>
+
+      <div class="quality-control" id="quality-control" hidden>
+        <label for="quality">JPEG / WebP output quality <output id="quality-value" for="quality">92%</output></label>
+        <input id="quality" type="range" min="60" max="100" value="92">
+        <p>Higher quality means a larger file. PNG output is lossless and ignores this setting.</p>
+      </div>
+
+      <button class="primary-button" type="button" id="clean-button" disabled>Remove metadata</button>
+      <p class="status-message" id="status-message" role="status" aria-live="polite"></p>
+      <p class="privacy-note">Photos are processed in this browser tab and never uploaded. Your originals stay unchanged.</p>
+    </section>
+
+      <h2>What metadata can a PNG contain?</h2>
+      <p>PNG files are made of “chunks”. Besides the image data, a PNG can include:</p>
       <ul>
-        <li>Select a PNG image from your device.</li>
-        <li>Choose “Remove metadata.” PNG output is lossless and does not use the quality slider.</li>
-        <li>Download the cleaned PNG. Your original remains unchanged.</li>
+        <li><strong>Text chunks (tEXt, zTXt, iTXt):</strong> keyword and value pairs such as Author, Description, Software, Comment or Creation Time.</li>
+        <li><strong>EXIF (eXIf):</strong> the same camera and GPS fields found in JPEG photos.</li>
+        <li><strong>XMP:</strong> stored in an iTXt chunk, often written by Adobe software.</li>
+        <li><strong>Timestamps (tIME):</strong> when the image was last modified.</li>
       </ul>
-      <h2>PNG metadata removal in your browser</h2>
-      <p>The PNG is handled locally by your browser; no image-processing server is involved.</p>
+      <h2>Remove AI prompts and workflow data from PNG images</h2>
+      <p>Many AI image generators save the full prompt, settings and seed in PNG text chunks. Some tools also store their whole workflow. Anyone who downloads the original file can read them. The tool above lists these text chunks when it finds them, and the clean copy leaves them all out.</p>
+      <h2>How to remove PNG metadata</h2>
+      <ol>
+        <li>Choose or drop your PNG files into the tool above.</li>
+        <li>Review the metadata it lists for each file.</li>
+        <li>Select “Remove metadata” and download the clean PNG.</li>
+      </ol>
+      <h2>Is it lossless?</h2>
+      <p>Yes. PNG is a lossless format, so the clean copy has the same pixels and transparency as the original. The file size may change slightly because your browser compresses the image data differently. The colour profile may be dropped, which matters only for colour-critical work.</p>
+      <p>Screenshots are often PNG files. They usually have little camera metadata, but check what’s visible in them before sharing. See <a href="/guides/check-photo-metadata/">how to check photo metadata</a>.</p>
+      <h2>Other formats</h2>
+      <p><a href="/pages/jpeg-exif-remover/">JPEG</a> · <a href="/pages/webp-metadata-remover/">WebP</a> · <a href="/pages/heic-metadata-remover/">HEIC</a> · <a href="/">all formats</a></p>
     </article>
   </main>
-  <footer class="site-footer"><a class="brand" href="/">Image Metadata Remover</a><p>Image metadata processing runs in your browser.</p><a href="/privacy/">Privacy &amp; limitations</a><span class="footer-formats">JPEG · PNG · WebP</span></footer>
+  <footer class="site-footer"><a class="brand" href="/">Image Metadata Remover</a><p>Photos are processed in your browser and never uploaded.</p><a href="/privacy/">Privacy &amp; limitations</a><span class="footer-formats">JPEG · PNG · WebP · HEIC</span></footer>
 </body>
 </html>

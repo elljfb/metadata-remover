@@ -3,17 +3,52 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Remove metadata from JPEG, PNG and WebP photos in your browser. Image processing runs locally on your device.">
+  <meta name="description" content="Free image metadata remover. Remove EXIF, GPS location and camera data from JPEG, PNG, WebP and HEIC photos online — see what each photo reveals first. Works in your browser; photos are never uploaded.">
   <meta name="theme-color" content="#f4f6f8">
-  <title>Image Metadata Remover — Remove EXIF Data Privately</title>
+  <title>Image Metadata Remover — Remove EXIF &amp; GPS from Photos Online, Free</title>
   <link rel="canonical" href="https://imagemetadataremover.tools/">
   <link rel="icon" href="favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="styles.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Image Metadata Remover">
+  <meta property="og:title" content="Image Metadata Remover — Remove EXIF & GPS from Photos">
+  <meta property="og:description" content="See what your photos reveal, then remove EXIF, GPS and camera data in your browser. Free, no upload.">
+  <meta property="og:url" content="https://imagemetadataremover.tools/">
+  <meta property="og:image" content="https://imagemetadataremover.tools/images/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Image Metadata Remover",
+    "url": "https://imagemetadataremover.tools/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any (web browser)",
+    "browserRequirements": "Requires JavaScript",
+    "description": "Remove EXIF, GPS location and other metadata from JPEG, PNG, WebP and HEIC photos in your browser. Shows what each photo contains before cleaning it. Photos are not uploaded.",
+    "featureList": [
+      "Remove EXIF and GPS location data",
+      "Preview the metadata in each photo before removing it",
+      "Clean multiple photos at once",
+      "JPEG, PNG, WebP and HEIC (where the browser supports it)",
+      "Runs locally in the browser"
+    ],
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I remove metadata from a photo?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Choose one or more photos in the tool above. It lists the metadata it finds, such as GPS location, camera model and date taken. Select Remove metadata and download the clean copy. Your original file is not changed."
+        }
+      },
       {
         "@type": "Question",
         "name": "What is EXIF data?",
@@ -24,26 +59,18 @@
       },
       {
         "@type": "Question",
+        "name": "Are my photos uploaded?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The photo is decoded and re-saved by your own browser. The tool has no upload step and no image server."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "Does removing metadata reduce image quality?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "PNG output is lossless. JPEG and WebP are re-encoded by your browser and may lose some quality; choose a higher quality setting to reduce that change. Your original file is not altered."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Are my photos uploaded or stored?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The image-processing code decodes and re-encodes the file locally and does not send it to an image-processing server."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can I remove metadata from iPhone photos?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "JPEG and PNG photos from an iPhone are supported. Many newer iPhone photos use HEIC / HEIF, which this tool cannot process. We do not accept those files or upload them for conversion."
+          "text": "PNG output is lossless. JPEG and WebP are re-encoded by your browser, which can change quality slightly; the quality slider lets you keep it high. Your original file is not altered."
         }
       },
       {
@@ -51,20 +78,29 @@
         "name": "Will this remove location and GPS data?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The clean output is newly created from the image pixels, so the original embedded EXIF and GPS fields are not carried over. The image’s visible content is retained."
+          "text": "Yes. The clean copy is created from the image pixels only, so embedded EXIF and GPS fields are not carried over. After cleaning, the tool checks the new file and confirms no EXIF or GPS data is present."
         }
       },
       {
         "@type": "Question",
-        "name": "Does this tool support HEIC?",
+        "name": "Can I remove metadata from iPhone (HEIC) photos?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. HEIC / HEIF decoding and encoding are not included. The tool supports JPEG, PNG, and WebP only when your browser can decode and encode them."
+          "text": "Yes, if your browser can open HEIC files. Recent versions of Safari on iPhone, iPad and Mac can. The clean copy is saved as JPEG. JPEG and PNG iPhone photos work in any modern browser."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I clean several photos at once?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Select or drop up to 50 photos, then remove metadata from all of them and download each clean copy, or download them all at once."
         }
       }
     ]
   }
   </script>
+  <script src="metadata-viewer.js" defer></script>
   <script src="app.js" defer></script>
   <script src="https://analytics.ahrefs.com/analytics.js" data-key="3HFCD3iN6Rl4ziVeqMb22g" async></script>
 </head>
@@ -85,16 +121,17 @@
 
   <main id="main">
     <section class="hero">
-      <p class="eyebrow"><span class="privacy-dot"></span> Browser-based image cleanup</p>
+      <p class="eyebrow"><span class="privacy-dot"></span> Free · No upload · No sign-up</p>
       <h1>Image Metadata Remover</h1>
-      <p class="hero-copy">Remove EXIF, GPS, and other embedded photo metadata in your browser. Image processing runs locally and is not sent to an image-processing server.</p>
+      <p class="hero-copy">Remove EXIF data, GPS location and camera details from your photos before you share them. See exactly what each photo reveals, then download a clean copy. Everything happens in your browser, so your photos are never uploaded.</p>
     </section>
 
+    <!-- TOOL:START -->
     <section class="tool-card" id="tool" aria-labelledby="tool-heading">
       <div class="tool-heading">
         <div>
-          <p class="eyebrow">On-device image cleanup</p>
-          <h2 id="tool-heading">Remove metadata from an image</h2>
+          <p class="eyebrow">JPEG · PNG · WebP · HEIC</p>
+          <h2 id="tool-heading">Remove metadata from photos</h2>
         </div>
         <span class="local-badge"><span aria-hidden="true">✓</span> Processed locally</span>
       </div>
@@ -103,47 +140,45 @@
         <span class="upload-icon" aria-hidden="true">
           <svg viewBox="0 0 32 32" focusable="false"><path d="M16 21V5m0 0L9.5 11.5M16 5l6.5 6.5M6 20v6h20v-6"/></svg>
         </span>
-        <span class="drop-title">Choose a photo or drop it here</span>
-        <span class="drop-caption">JPEG, PNG or WebP · Up to 20 MB</span>
-        <input id="image-file" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp">
+        <span class="drop-title">Choose photos or drop them here</span>
+        <span class="drop-caption">JPEG, PNG, WebP or HEIC · Up to 20 MB each · Multiple photos OK</span>
+        <input id="image-file" type="file" multiple accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif">
       </label>
 
-      <div class="file-summary" id="file-summary" hidden>
-        <div class="file-icon" aria-hidden="true">IMG</div>
-        <div class="file-details">
-          <strong id="file-name"></strong>
-          <span id="file-info"></span>
-        </div>
-        <button class="text-button" type="button" id="remove-file" aria-label="Remove selected image">Remove</button>
+      <ul class="file-list" id="file-list" aria-label="Selected photos" hidden></ul>
+      <div class="file-actions" id="file-actions" hidden>
+        <button class="text-button" type="button" id="download-all" hidden>Download all</button>
+        <button class="text-button" type="button" id="clear-files">Clear all</button>
       </div>
 
       <div class="quality-control" id="quality-control" hidden>
         <label for="quality">JPEG / WebP output quality <output id="quality-value" for="quality">92%</output></label>
         <input id="quality" type="range" min="60" max="100" value="92">
-        <p>Higher quality usually means a larger file. PNG output is lossless and ignores this setting.</p>
+        <p>Higher quality means a larger file. PNG output is lossless and ignores this setting.</p>
       </div>
 
       <button class="primary-button" type="button" id="clean-button" disabled>Remove metadata</button>
       <p class="status-message" id="status-message" role="status" aria-live="polite"></p>
-      <p class="privacy-note">Image processing runs in this tab. Your original stays unchanged.</p>
+      <p class="privacy-note">Photos are processed in this browser tab and never uploaded. Your originals stay unchanged.</p>
     </section>
+    <!-- TOOL:END -->
 
     <section class="trust-strip" aria-label="Privacy and file handling">
-      <div><strong>Local image processing</strong><span>The tool creates a copy in your browser</span></div>
-      <div><strong>Original metadata removed</strong><span>EXIF, GPS, and embedded previews</span></div>
+      <div><strong>No upload</strong><span>Your browser does all the work</span></div>
+      <div><strong>See what’s removed</strong><span>GPS, camera, date, XMP and more</span></div>
       <div><strong>Original preserved</strong><span>Download a separate clean copy</span></div>
     </section>
 
     <section class="content-section" id="how-it-works">
       <div class="section-intro">
-        <p class="eyebrow">A safer share in seconds</p>
+        <p class="eyebrow">How to remove metadata from a photo</p>
         <h2>Clean your photo before you share it</h2>
-        <p>Phones and cameras can save personal details inside an image. The browser-based image processor redraws the photo locally and does not send it to an image-processing server.</p>
+        <p>Phones and cameras save hidden details inside every photo, sometimes including the exact GPS coordinates of where it was taken. This tool shows you those details, then makes a copy without them.</p>
       </div>
       <div class="steps-grid">
-        <article class="step-card"><span class="step-number">01</span><h3>Select an image</h3><p>Choose a JPEG, PNG, or WebP file from your device. It stays in your browser.</p></article>
-        <article class="step-card"><span class="step-number">02</span><h3>Remove metadata</h3><p>Your browser creates a new image without embedded EXIF, GPS, XMP, or thumbnail data.</p></article>
-        <article class="step-card"><span class="step-number">03</span><h3>Save the clean copy</h3><p>Download and share the new file. Your original photo is never modified.</p></article>
+        <article class="step-card"><span class="step-number">01</span><h3>Add your photos</h3><p>Choose or drop one or more JPEG, PNG, WebP or HEIC files. The tool lists the metadata it finds in each, such as location, camera and date taken.</p></article>
+        <article class="step-card"><span class="step-number">02</span><h3>Remove metadata</h3><p>Your browser redraws each image into a new file with no EXIF, GPS, XMP, IPTC or embedded thumbnail data, then checks the result.</p></article>
+        <article class="step-card"><span class="step-number">03</span><h3>Download clean copies</h3><p>Save the new files and share them. Your original photos are never modified.</p></article>
       </div>
     </section>
 
@@ -151,12 +186,12 @@
       <div class="example-copy">
         <p class="eyebrow">Before and after</p>
         <h2 id="example-heading">A clean copy, ready to share</h2>
-        <p>This illustration shows the kind of camera and location details a photo may contain—and a copy with its original metadata removed.</p>
-        <a class="secondary-button" href="/#tool">Remove metadata from a photo</a>
+        <p>A typical phone photo can carry the device model, the exact time it was taken and GPS coordinates accurate to a few metres. The clean copy looks the same but carries none of it.</p>
+        <a class="secondary-button" href="#tool">Remove metadata from a photo</a>
       </div>
       <figure class="example-figure">
-        <img src="images/before-after-image-metadata.png" alt="Illustration comparing an original landscape photo with camera and GPS metadata to a clean copy marked metadata removed." loading="lazy" decoding="async">
-        <figcaption>Illustrative example—not a scan or report of a selected image. This tool creates a clean copy but does not detect or display individual metadata fields.</figcaption>
+        <img src="images/before-after-image-metadata.webp" width="1200" height="675" alt="Illustration comparing an original landscape photo with camera and GPS metadata to a clean copy marked metadata removed." loading="lazy" decoding="async">
+        <figcaption>Illustrative example. When you add a real photo, the tool lists the metadata it actually contains.</figcaption>
       </figure>
     </section>
 
@@ -164,13 +199,13 @@
       <div class="metadata-copy">
         <p class="eyebrow">What can a photo reveal?</p>
         <h2>More than what’s in the picture</h2>
-        <p>Photo metadata can describe how and where an image was made. Available fields depend on the device, settings, and image format. Before sharing a photo, remove metadata from the copy you plan to post.</p>
+        <p>Photo metadata can describe how and where an image was made. What’s stored depends on the device, its settings and the file format. Remove it from the copy you plan to post, sell with or send.</p>
       </div>
       <ul class="metadata-list">
-        <li><span class="metadata-symbol">◎</span><span><strong>Location</strong><small>GPS latitude, longitude, and altitude</small></span></li>
-        <li><span class="metadata-symbol">▧</span><span><strong>Device</strong><small>Make, model, lens, and sometimes serial number</small></span></li>
-        <li><span class="metadata-symbol">◷</span><span><strong>Capture details</strong><small>Date, time, exposure, ISO, aperture, and flash</small></span></li>
-        <li><span class="metadata-symbol">✎</span><span><strong>Editing details</strong><small>Software/version, author, copyright, and XMP</small></span></li>
+        <li><span class="metadata-symbol">◎</span><span><strong>Location</strong><small>GPS latitude, longitude and altitude</small></span></li>
+        <li><span class="metadata-symbol">▧</span><span><strong>Device</strong><small>Make, model, lens and sometimes serial number</small></span></li>
+        <li><span class="metadata-symbol">◷</span><span><strong>Capture details</strong><small>Date, time, exposure, ISO, aperture and flash</small></span></li>
+        <li><span class="metadata-symbol">✎</span><span><strong>Editing details</strong><small>Software, author, copyright and XMP</small></span></li>
         <li><span class="metadata-symbol">▣</span><span><strong>Embedded previews</strong><small>Thumbnail images stored in a file</small></span></li>
       </ul>
     </section>
@@ -179,13 +214,13 @@
       <div class="section-intro">
         <p class="eyebrow">Supported formats</p>
         <h2>Choose your image format</h2>
-        <p>JPEG, PNG, and WebP can be cleaned in this tool, subject to your browser’s image support. HEIC / HEIF is not supported here yet.</p>
+        <p>JPEG, PNG and WebP work in every modern browser. HEIC works where your browser can open it, which includes recent Safari, and is saved as JPEG.</p>
       </div>
       <div class="format-grid">
-        <a class="format-card" href="/pages/jpeg-exif-remover/"><span class="format-label">.JPG · .JPEG</span><strong>JPEG EXIF remover</strong><span>Remove EXIF data from JPEG photos in your browser.</span><span class="card-link">Learn about JPEG cleanup →</span></a>
-        <a class="format-card" href="/pages/png-metadata-remover/"><span class="format-label">.PNG</span><strong>PNG metadata remover</strong><span>Clean PNG image metadata with lossless browser output.</span><span class="card-link">Learn about PNG cleanup →</span></a>
-        <a class="format-card" href="/pages/webp-metadata-remover/"><span class="format-label">.WEBP</span><strong>WebP metadata remover</strong><span>Strip embedded metadata from WebP images on your device.</span><span class="card-link">Learn about WebP cleanup →</span></a>
-        <a class="format-card format-card-muted" href="/pages/heic-metadata-remover/"><span class="format-label">.HEIC · .HEIF</span><strong>HEIC metadata remover</strong><span>HEIC files are not supported by this tool. We explain what you can do instead.</span><span class="card-link">HEIC support details →</span></a>
+        <a class="format-card" href="/pages/jpeg-exif-remover/"><span class="format-label">.JPG · .JPEG</span><strong>JPEG EXIF remover</strong><span>Remove EXIF and GPS data from JPG photos.</span><span class="card-link">JPEG EXIF remover →</span></a>
+        <a class="format-card" href="/pages/png-metadata-remover/"><span class="format-label">.PNG</span><strong>PNG metadata remover</strong><span>Strip text chunks, EXIF and XMP with lossless output.</span><span class="card-link">PNG metadata remover →</span></a>
+        <a class="format-card" href="/pages/webp-metadata-remover/"><span class="format-label">.WEBP</span><strong>WebP metadata remover</strong><span>Remove EXIF and XMP chunks from WebP images.</span><span class="card-link">WebP metadata remover →</span></a>
+        <a class="format-card" href="/pages/heic-metadata-remover/"><span class="format-label">.HEIC · .HEIF</span><strong>HEIC metadata remover</strong><span>Clean iPhone HEIC photos in browsers that support them.</span><span class="card-link">HEIC metadata remover →</span></a>
       </div>
     </section>
 
@@ -211,28 +246,29 @@
         <h2>Image metadata, explained</h2>
       </div>
       <div class="faq-list">
-        <details><summary>What is EXIF data?</summary><p>EXIF (Exchangeable Image File Format) is information saved inside many photos by a camera or phone. It may include the date and time a photo was taken, camera settings, device model, and sometimes GPS location.</p></details>
-        <details><summary>Does removing metadata reduce image quality?</summary><p>PNG output is lossless. JPEG and WebP are re-encoded by your browser and may lose some quality; choose a higher quality setting to reduce that change. Your original file is not altered.</p></details>
-        <details><summary>Are my photos uploaded or stored?</summary><p>The image-processing code decodes and re-encodes the file locally and does not send it to an image-processing server.</p></details>
-        <details><summary>Can I remove metadata from iPhone photos?</summary><p>JPEG and PNG photos from an iPhone are supported. Many newer iPhone photos use HEIC / HEIF, which this tool cannot process. We do not accept those files or upload them for conversion.</p></details>
-        <details><summary>Will this remove location and GPS data?</summary><p>The clean output is newly created from the image pixels, so the original embedded EXIF and GPS fields are not carried over. The image’s visible content is retained.</p></details>
-        <details><summary>Does this tool support HEIC?</summary><p>No. HEIC / HEIF decoding and encoding are not included. The tool supports JPEG, PNG, and WebP only when your browser can decode and encode them.</p></details>
+        <details><summary>How do I remove metadata from a photo?</summary><p>Choose one or more photos in the tool above. It lists the metadata it finds, such as GPS location, camera model and date taken. Select “Remove metadata” and download the clean copy. Your original file is not changed.</p></details>
+        <details><summary>What is EXIF data?</summary><p>EXIF (Exchangeable Image File Format) is information saved inside many photos by a camera or phone. It may include the date and time a photo was taken, camera settings, device model, and sometimes GPS location. <a href="/guides/what-is-exif-data/">Read more about EXIF data</a>.</p></details>
+        <details><summary>Are my photos uploaded?</summary><p>No. The photo is decoded and re-saved by your own browser. The tool has no upload step and no image server. See <a href="/privacy/">privacy &amp; limitations</a> for details, including the analytics this site uses.</p></details>
+        <details><summary>Does removing metadata reduce image quality?</summary><p>PNG output is lossless. JPEG and WebP are re-encoded by your browser, which can change quality slightly; the quality slider lets you keep it high. Your original file is not altered.</p></details>
+        <details><summary>Will this remove location and GPS data?</summary><p>Yes. The clean copy is created from the image pixels only, so embedded EXIF and GPS fields are not carried over. After cleaning, the tool checks the new file and confirms no EXIF or GPS data is present. It can’t hide locations visible in the picture itself, like street signs.</p></details>
+        <details><summary>Can I remove metadata from iPhone (HEIC) photos?</summary><p>Yes, if your browser can open HEIC files. Recent versions of Safari on iPhone, iPad and Mac can. The clean copy is saved as JPEG. JPEG and PNG iPhone photos work in any modern browser.</p></details>
+        <details><summary>Can I clean several photos at once?</summary><p>Yes. Select or drop up to 50 photos, then remove metadata from all of them and download each clean copy, or download them all at once.</p></details>
       </div>
     </section>
 
     <section class="social-note">
       <p class="eyebrow">Sharing online?</p>
       <h2>Don’t rely on a platform to protect your photo metadata.</h2>
-      <p>Social apps may resize, recompress, or remove some metadata, but their behavior can vary by service, upload method, and change over time. Make a clean copy before posting if privacy matters.</p>
+      <p>Social apps may resize, recompress or remove some metadata, but their behaviour varies by service and upload method, and changes over time. Sending a photo as a file or by email usually keeps everything. Make a clean copy first if privacy matters.</p>
       <a class="secondary-button" href="/guides/social-media-metadata/">Read the sharing guide</a>
     </section>
   </main>
 
   <footer class="site-footer">
     <a class="brand" href="/"><span>Image Metadata Remover</span></a>
-    <p>Image metadata processing runs in your browser.</p>
+    <p>Photos are processed in your browser and never uploaded.</p>
     <a href="/privacy/">Privacy &amp; limitations</a>
-    <span class="footer-formats">JPEG · PNG · WebP</span>
+    <span class="footer-formats">JPEG · PNG · WebP · HEIC</span>
   </footer>
 </body>
 </html>
